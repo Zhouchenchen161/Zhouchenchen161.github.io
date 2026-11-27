@@ -8,6 +8,14 @@ const base = import.meta.env.BASE_URL
 const newsItems = [
   {
     date: "2026-11",
+    type: "Award",
+    title: "[Congrats] Partner Team Led by Prof. Xiaojing Zhang Wins Second Prize at the 2026 China Wuxi “Taihu Cup” International Elite Innovation and Entrepreneurship Competition",
+    desc: "At the 2026 Taihu Talent Development Conference held in Wuxi, the partner team led by Prof. Xiaojing Zhang received a second prize in the team category of the 2026 “Taihu Cup” International Elite Innovation and Entrepreneurship Competition. Warm congratulations to the team on this well-deserved honor.",
+    link: "https://mp.weixin.qq.com/s/iAZQNZH3M3cHhJ8xssWIWg",
+    img: `${base}news/news13.jpg`,
+  },
+  {
+    date: "2026-11",
     type: "Conference",
     title: "[Exchange · Integration · Development] Prof. Chenchen Zhou Attends the 4th Innovation Forum on Micro/Nano Devices and Systems",
     desc: "Prof. Chenchen Zhou attended the 4th Innovation Forum on Micro/Nano Devices and Systems, exchanging views on micro/nano devices and systems with researchers from academia and industry.",
