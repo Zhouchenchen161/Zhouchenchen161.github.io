@@ -526,7 +526,6 @@ function App() {
             <div className="pub-yeargroup">
               <h3 className="pub-year">2020</h3>
               <ul className="pub-full-list">
-                <li>H. Chen†, C. Zhou†, Y. Li, et al. <a href="https://doi.org/10.1038/s41598-020-74252-0" target="_blank" rel="noreferrer">Dielectric tetrahedrons as terahertz resonators switched from perfect absorber to reflector</a>. <em>Scientific Reports</em>, 10(1) (2020).</li>
                 <li>S. Liang, L. Shen, C. Zhou, et al. <a href="https://doi.org/10.1016/j.ceramint.2020.02.227" target="_blank" rel="noreferrer">Scalable preparation of hollow ZrO2 microspheres through a liquid-liquid phase reunion assisted sol-gel method</a>. <em>Ceramics International</em>, 46(9) (2020) 14188-14194.</li>
               </ul>
             </div>
