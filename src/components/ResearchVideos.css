@@ -86,7 +86,6 @@
 .film-link span { color: #576574; font-size: 13px; }
 .film-link svg { width: 14px; height: 14px; }
 .film-link:hover { text-decoration: underline; text-underline-offset: 4px; }
-.motion-paper img { object-fit: contain; }
 
 html:has(.film-dialog[open]) { overflow: hidden; }
 .film-dialog {

@@ -4,7 +4,6 @@ import { PUBS } from '../data/publications'
 import './ResearchVideos.css'
 
 const media = import.meta.env.BASE_URL + 'videos/'
-const ncVideoAvailable = __NC_VIDEO_AVAILABLE__
 const studies = {
   am: {
     paper: PUBS.find(p => p.doi.endsWith('/adma.75433')),
@@ -17,7 +16,7 @@ const studies = {
     paper: PUBS.find(p => p.doi.endsWith('/s41467-024-53016-8')),
     title: 'Making ceramic particles with microfluidics',
     seconds: 57,
-    video: media + 'nc.mp4', poster: ncVideoAvailable ? media + 'nc-poster.jpg' : import.meta.env.BASE_URL + 'covers/nc-ceramic.jpg',
+    video: media + 'nc.mp4', poster: media + 'nc-poster.jpg',
     caption: 'Nanyang Technological University, Singapore',
   },
 }
@@ -93,13 +92,7 @@ function MotionCard({ study, open }) {
 
   return (
     <article className="motion-card">
-      {study === 'nc' && !ncVideoAvailable ? (
-        <a className="film-poster motion-paper" href={paper.doi} target="_blank" rel="noreferrer" aria-label={'Read ' + paper.title}>
-          <img src={poster} loading="lazy" alt="" />
-          <span className="film-length">Read paper ↗</span>
-        </a>
-      ) : (
-        <button className="film-poster" ref={button} aria-haspopup="dialog" aria-label={'Watch ' + title}
+      <button className="film-poster" ref={button} aria-haspopup="dialog" aria-label={'Watch ' + title}
         onClick={() => { setPreview(false); open(study) }}
         onPointerEnter={event => {
           if (event.pointerType === 'mouse' && window.matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) setPreview(true)
@@ -113,8 +106,7 @@ function MotionCard({ study, open }) {
         )}
         <span className="film-play"><PlayIcon /></span>
         <span className="film-length">{duration(seconds)}</span>
-        </button>
-      )}
+      </button>
       <h3><a href={paper.doi} target="_blank" rel="noreferrer" title={paper.title}>{title}</a></h3>
       <div className="motion-meta">
         <span><em>{paper.journal}</em>, {paper.year}</span>
@@ -145,7 +137,6 @@ export function ResearchInMotion() {
 export function PublicationVideos({ study }) {
   const [open, setOpen] = useState(false)
   const { seconds, title } = studies[study]
-  if (study === 'nc' && !ncVideoAvailable) return null
   return (
     <div className="publication-films">
       <button className="film-link" onClick={() => setOpen(true)}
