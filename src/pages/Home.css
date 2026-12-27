@@ -1,0 +1,130 @@
+.home-content {
+  width: var(--content);
+  margin: 0 auto;
+  padding-top: clamp(20px, 2vw, 30px);
+}
+.home-content a {
+  color: inherit;
+  text-decoration: none;
+  text-underline-offset: .22em;
+}
+.home-content :is(.profile-links, .home-section-heading, .home-positions) a,
+.home-content .paper-doi {
+  color: var(--link);
+  text-decoration: underline 1px #38536b52;
+}
+.home-content a:is(:hover, :focus-visible) {
+  color: var(--accent);
+  text-decoration: underline 1px;
+}
+.home-content .paper-doi { font: 400 15px/1.5 Arial, sans-serif; overflow-wrap: anywhere; }
+.home-content :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.home-profile {
+  display: grid;
+  grid-template-columns: 43% 1fr;
+  padding-block: clamp(40px, 4.1vw, 62px);
+  color: #434f5e;
+  font-size: clamp(16px, 1.3vw, 17px);
+  line-height: 1.65;
+}
+.home-profile h1, .home-section h2, .home-positions h2, .home-overview h2 {
+  color: var(--ink);
+  font: 400 clamp(30px, 2.6vw, 34px)/1.18 var(--serif);
+  letter-spacing: -.03em;
+}
+.home-profile h1 { font-size: clamp(34px, 3.25vw, 42px); margin-bottom: 14px; }
+.home-profile h1 span {
+  font: 400 .56em/1 'Songti SC', SimSun, serif;
+  letter-spacing: .05em;
+  margin-left: .28em;
+  white-space: nowrap;
+}
+.home-profile h1 + p { color: var(--ink); margin-bottom: 4px; }
+.profile-links, .home-section-heading a, .home-positions a { font: 400 16px/1.6 Arial, sans-serif; }
+.profile-links { display: flex; gap: 8px 20px; flex-wrap: wrap; margin-top: 18px; }
+.profile-links a:first-child { user-select: all; }
+.home-positions a { white-space: nowrap; }
+.home-overview { padding-left: 9%; border-left: 1px solid var(--line); }
+.home-overview h2 {
+  margin: 5px 0 14px;
+  font-size: clamp(28px, 2.6vw, 34px);
+}
+.home-overview p { max-width: 63ch; line-height: 1.8; }
+.home-section {
+  padding-block: clamp(38px, 4vw, 62px);
+  border-top: 1px solid var(--line);
+}
+.home-section-heading {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 32px;
+}
+.home-news { list-style: none; }
+.home-news li + li { border-top: 1px solid #ebedf0; }
+.home-news a {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 0;
+  color: #273644;
+  font-size: clamp(16px, 1.3vw, 17px);
+  line-height: 1.5;
+}
+.home-news time { color: #697482; font-size: 15px; font-variant-numeric: tabular-nums; }
+.home-news a:is(:hover, :focus-visible) { text-decoration: none; }
+.home-news a:is(:hover, :focus-visible) span { text-decoration: underline 1px; }
+.home-positions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 28px;
+}
+.home-positions {
+  border-top: 1px solid var(--line);
+  padding-block: clamp(36px, 4vw, 60px);
+  color: #46515e;
+  font-size: 17px;
+  line-height: 1.6;
+}
+.home-positions h2 { margin-bottom: 16px; }
+.home-positions p { max-width: 76ch; }
+.home-content .art-viewer a, .home-content .film-dialog a { color: white; }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .home-section, .home-positions {
+      animation: home-arrive linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 22%;
+    }
+    @keyframes home-arrive {
+      from { opacity: .45; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  }
+}
+@media (max-width: 1050px) {
+  .home-profile { grid-template-columns: 45% 1fr; }
+  .home-overview { padding-left: 7%; }
+  .profile-links { gap: 6px 16px; }
+}
+@media (731px <= width <= 1100px), (max-width: 415px) {
+  .profile-links { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 730px) {
+  .home-content { padding-top: 14px; }
+  .home-profile { grid-template-columns: 1fr; padding-block: 32px; row-gap: 30px; }
+  .home-profile h1 { font-size: clamp(31px, 8vw, 38px); }
+  .home-overview { padding: 0; border-left: 0; }
+  .home-overview h2 { margin: 0 0 10px; }
+  .home-section-heading { margin-bottom: 24px; flex-wrap: wrap; }
+  .home-section-heading a { font-size: 15px; }
+  .home-section-heading h2, .home-positions h2 { font-size: 28px; }
+  .home-section { padding-block: 32px; }
+  .home-news a { grid-template-columns: 1fr; gap: 5px; padding: 16px 0; }
+  .home-positions { font-size: 16px; }
+  .home-positions { flex-direction: column; align-items: start; gap: 14px; }
+}
+

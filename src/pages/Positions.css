@@ -1,0 +1,77 @@
+.recruitment {
+  --role-column: minmax(245px, .85fr) minmax(0, 1.65fr);
+  width: min(var(--content), 1080px);
+  margin-inline: auto;
+}
+
+.recruitment-intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  padding-block: clamp(36px, 4.6vw, 62px) 27px;
+}
+
+.recruitment-intro h1 {
+  font: 400 clamp(34px, 3.25vw, 44px)/1.12 var(--serif);
+  letter-spacing: -.03em;
+}
+
+.recruitment-intro p, .recruitment-status {
+  color: #526071;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.recruitment-intro p { margin-top: 8px; }
+.recruitment-intro p span { padding-inline: 3px; }
+.recruitment-status { margin-top: 7px; }
+
+.recruitment-row {
+  display: grid;
+  grid-template-columns: var(--role-column);
+  gap: 14px clamp(24px, 4vw, 54px);
+  align-items: start;
+  border-top: 1px solid var(--line);
+  padding-block: clamp(23px, 2.6vw, 37px);
+}
+
+.recruitment-row h2 {
+  font: 400 clamp(23px, 2.05vw, 29px)/1.18 var(--serif);
+  letter-spacing: -.02em;
+  text-wrap: balance;
+}
+
+.recruitment-details {
+  color: #465365;
+  font-size: clamp(15px, 1.2vw, 17px);
+  line-height: 1.62;
+}
+
+.recruitment-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  color: var(--link);
+  font: 500 15px/1.4 system-ui, sans-serif;
+  text-decoration: underline 1px #38536b65;
+  text-underline-offset: .23em;
+  overflow-wrap: anywhere;
+}
+
+.recruitment-details .recruitment-link { margin-top: 6px; }
+.recruitment-link:hover { color: var(--accent); text-decoration-color: currentColor; }
+.recruitment :focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
+.recruitment-research { padding-bottom: clamp(36px, 4.5vw, 64px); }
+.recruitment-research ul { padding-left: 1.2em; }
+.recruitment-research li + li { margin-top: 4px; }
+
+@media (width <= 650px) {
+  .recruitment { --role-column: minmax(0, 1fr); }
+  .recruitment-intro { gap: 6px 22px; padding-bottom: 19px; }
+  .recruitment-row { row-gap: 10px; }
+  .recruitment-status { margin-top: 4px; }
+  .recruitment-link { min-height: 42px; }
+}

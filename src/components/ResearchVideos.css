@@ -1,0 +1,157 @@
+#research-in-motion { scroll-margin-top: clamp(72px, 7vw, 98px); }
+.motion-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(26px, 3.2vw, 48px);
+}
+.film-poster {
+  display: block;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  overflow: hidden;
+  background: #14191f;
+  border-radius: 5px;
+  color: white;
+  cursor: pointer;
+}
+.film-poster img, .film-poster video, .film-poster::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.film-poster::after {
+  content: "";
+  background: linear-gradient(transparent 65%, #080e19a6);
+  pointer-events: none;
+}
+.film-poster video { z-index: 2; pointer-events: none; }
+.film-poster span {
+  position: absolute;
+  z-index: 1;
+  bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 40px;
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: .015em;
+}
+.film-play { left: 20px; }
+.film-play svg {
+  width: 40px;
+  height: 40px;
+  padding: 11px;
+  color: #1b2631;
+  background: white;
+  border-radius: 50%;
+}
+.film-length { right: 22px; font-variant-numeric: tabular-nums; }
+.motion-card { display: flex; flex-direction: column; }
+.motion-card h3 {
+  margin-top: 20px;
+  font: 400 clamp(22px, 2vw, 25px)/1.24 var(--serif);
+  letter-spacing: -.018em;
+  text-wrap: balance;
+}
+.film-caption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px 18px;
+  flex-wrap: wrap;
+}
+.motion-meta { display: grid; justify-items: start; gap: 5px; margin-top: 10px; font-size: 16px; color: #455264; }
+.motion-meta em { font: italic 17px var(--serif); }
+.film-caption a { overflow-wrap: anywhere; }
+
+.publication-films {
+  display: inline-flex;
+}
+.film-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 32px;
+  color: var(--link, #38536b);
+  cursor: pointer;
+  font: 400 14px/1.45 system-ui, sans-serif;
+  border: 0;
+  background: transparent;
+}
+.film-link span { color: #576574; font-size: 13px; }
+.film-link svg { width: 14px; height: 14px; }
+.film-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+.motion-paper img { object-fit: contain; }
+
+html:has(.film-dialog[open]) { overflow: hidden; }
+.film-dialog {
+  color: white;
+  margin: auto;
+  border: 0;
+  width: 100%;
+  height: 100dvh;
+  max-height: none;
+  max-width: none;
+  background: transparent;
+  padding: 16px;
+  overflow: auto;
+}
+.film-dialog::backdrop { background: #070c13ef; }
+.film-dialog[open] { display: flex; }
+.film-panel { width: min(100%, 960px); margin: auto; }
+.film-panel header { display: flex; justify-content: space-between; gap: 12px; align-items: center; margin-bottom: 18px; }
+.film-panel header span, .film-caption { color: #cbd3dc; font-size: 14px; }
+.film-panel h3 { font: 400 clamp(22px, 2.2vw, 32px)/1.18 Georgia, serif; margin: 6px 0 0; color: white; }
+.film-panel button {
+  border: 1px solid #ffffff43;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+}
+.film-panel .film-close { border-radius: 50%; width: 44px; height: 44px; flex: none; font: 28px/1 Arial, sans-serif; }
+.film-panel video {
+  display: block;
+  width: 100%;
+  height: min(63dvh, 540px);
+  background: #000;
+  object-fit: contain;
+}
+.film-panel video:fullscreen { height: 100%; }
+.film-panel button:hover { background: #ffffff25; }
+.film-dialog .film-panel a { color: white; text-decoration: underline; text-underline-offset: 4px; }
+.film-caption { margin-top: 14px; line-height: 1.4; }
+.film-panel :focus-visible { outline: 2px solid white; outline-offset: 2px; }
+@media (min-width: 731px) {
+  .motion-card h3 { flex: 1; }
+}
+@media (max-width: 730px) {
+  .motion-grid { grid-template-columns: minmax(0, 1fr); gap: 34px; }
+  .motion-card h3 { margin-top: 16px; }
+  .film-poster span { bottom: 10px; }
+  .film-play { left: 12px; }
+  .film-play svg { width: 34px; height: 34px; padding: 9px; }
+  .film-length { right: 14px; }
+  .film-dialog { padding: 12px; }
+  .film-panel video { height: auto; max-height: 54dvh; }
+}
+/* Keep native controls below the embedded captions. */
+.film-panel:has(.nc-film) { width: min(100%, 960px, 106dvh); container-type: inline-size; }
+.film-panel .nc-film:not(:fullscreen) {
+  object-position: center top;
+  height: calc(56.25cqw + 60px);
+  max-height: none;
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .film-panel { width: min(100%, 680px); }
+  .film-panel header { margin-bottom: 6px; }
+  .film-panel header span { display: none; }
+  .film-panel h3 { font-size: 18px; }
+  .film-panel video { height: 60dvh; }
+  .film-panel:has(.nc-film) { width: min(100%, 95dvh); }
+}
+

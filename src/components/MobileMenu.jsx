@@ -1,4 +1,6 @@
-function MobileMenu({ menuOpen, setMenuOpen, openPage }) {
+import Navigation from './Navigation'
+
+function MobileMenu({ page, menuOpen, setMenuOpen, openPage }) {
   return (
     <>
       {menuOpen && (
@@ -8,25 +10,16 @@ function MobileMenu({ menuOpen, setMenuOpen, openPage }) {
         />
       )}
 
-      <aside className={menuOpen ? 'side-menu open' : 'side-menu'}>
+      <aside inert={!menuOpen} className={menuOpen ? 'side-menu open' : 'side-menu'}>
         <button
           className="close-button"
+          aria-label="Close navigation"
           onClick={() => setMenuOpen(false)}
         >
           ×
         </button>
 
-        <nav>
-          <button onClick={() => openPage('home')}>Home</button>
-          <button onClick={() => openPage('about')}>About</button>
-          <button onClick={() => openPage('research')}>Research</button>
-          <button onClick={() => openPage('people')}>People</button>
-          <button onClick={() => openPage('publications')}>Publications</button>
-          <button onClick={() => openPage('news')}>News</button>
-          <button onClick={() => openPage('gallery')}>Gallery</button>
-          <button onClick={() => openPage('positions')}>Open Positions</button>
-          <button onClick={() => openPage('contact')}>Contact</button>
-        </nav>
+        <Navigation page={page} openPage={openPage} />
       </aside>
     </>
   )

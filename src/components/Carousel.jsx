@@ -1,197 +1,108 @@
-// ============ Carousel.jsx（介绍轮播 · 卡片式 · 点击放大） ============
-import { useEffect, useRef, useState } from "react";
-import "./Carousel.css";
+import { useEffect, useState } from 'react'
+import './Carousel.css'
 
-const base = import.meta.env.BASE_URL;
+const interval = 8000
+const twoDigits = n => String(n).padStart(2, '0')
 
-// 七张图：intro1 微纳成形制造/光刻 · intro2 我们的工作 · intro3 硬质微粒的微纳成形制造
-//        · news11 AM封面 · intro4 角蛋白封面 · intro5 AEM封面 · intro6 微载体封面
-// 顺序：三张研究介绍 + 四张期刊封面
-const slides = [
-  {
-    img: `${base}intro/intro1.jpg`, // 正方形
-    title: "Micro/Nano Forming Manufacturing & Lithography",
-    text: "Our research focuses on micro/nano forming manufacturing and advanced lithography, pushing the precision limits of micro fabrication.",
-  },
-  {
-    img: `${base}intro/intro2.jpg`, // 矩形
-    title: "Our Work",
-    text: "We develop high-precision micro/nano manufacturing methods and processes, connecting fundamental research to practical engineering applications.",
-  },
-  {
-    img: `${base}intro/intro3.jpg`, // 矩形
-    title: "Micro/Nano Forming of Hard Particles",
-    text: "We study the micro/nano forming manufacturing of hard particles, enabling precise shaping and assembly at the micro scale.",
-  },
-  {
-    img: `${base}news/news11.jpg`,
-    title: "Cover · Advanced Materials",
-    text: "Our work on pollen-engraved dual porosity ceramic beads from liquid marbles for environmental remediation was featured as the Cover of Advanced Materials (2026).",
-    cover: true,
-  },
-  {
-    img: `${base}intro/intro4.jpg`,
-    title: "Cover · Advanced Functional Materials",
-    text: "Our work on micro/nanoarchitectonics of ethanol-unfolded keratin for dual-function biodegradable nonwovens was featured as the Cover of Advanced Functional Materials (2026).",
-    cover: true,
-  },
-  {
-    img: `${base}intro/intro5.jpg`,
-    title: "Cover · Advanced Energy Materials",
-    text: "Our work on recyclable, biodegradable pollen-paper triboelectric nanogenerators for sustainable energy harvesting was featured as the Cover of Advanced Energy Materials (2026).",
-    cover: true,
-  },
-  {
-    img: `${base}intro/intro6.jpg`,
-    title: "Cover · Advanced Functional Materials",
-    text: "Our work on microcarriers as a transformative platform for advanced drug delivery was featured as the Cover of Advanced Functional Materials (2026).",
-    cover: true,
-  },
-];
+function ControlIcon({ name }) {
+  const paths = {
+    previous: 'M19 12H5m7-7-7 7 7 7',
+    next: 'M5 12h14m-7-7 7 7-7 7',
+    pause: 'M9 5v14m6-14v14',
+    play: 'M8 5l11 7-11 7Z',
+    zoom: 'M4 10V4h6m4 16h6v-6M4 4l6 6m10 10-6-6',
+  }
+  return (
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+      strokeWidth={name === 'pause' ? 2.5 : 1.6} strokeLinejoin="round" aria-hidden="true">
+      <path d={paths[name]} />
+    </svg>
+  )
+}
 
-const AUTOPLAY_MS = 6000; // 自动播放 6 秒（共 7 张，一轮约 42 秒）；改成 0 则只手动切换
-
-export default function Carousel() {
-  const [index, setIndex] = useState(0);
-  const [lightbox, setLightbox] = useState(null); // null = 关闭；= 图片地址 = 打开
-  const [paused, setPaused] = useState(false); // hover 暂停时，进度条也停住
-  const timerRef = useRef(null);
-
-  const startTimer = () => {
-    clearInterval(timerRef.current);
-    if (AUTOPLAY_MS > 0) {
-      timerRef.current = setInterval(() => {
-        setIndex((i) => (i + 1) % slides.length);
-      }, AUTOPLAY_MS);
-    }
-  };
-
-  const pauseTimer = () => {
-    clearInterval(timerRef.current);
-    setPaused(true);
-  };
-
-  const resumeTimer = () => {
-    setPaused(false);
-    startTimer();
-  };
+export default function Carousel({ slides, onEnlarge, viewing }) {
+  const [index, setIndex] = useState(0)
+  const [paused, setPaused] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const [hovered, setHovered] = useState(false)
+  const [focused, setFocused] = useState(false)
+  const [hidden, setHidden] = useState(document.hidden)
+  const playing = !paused && !viewing && !hovered && !focused && !hidden
+  const count = slides.length
 
   useEffect(() => {
-    startTimer();
-    return () => clearInterval(timerRef.current);
-    // eslint-disable-next-line
-  }, []);
+    const visibilityChanged = () => setHidden(document.hidden)
+    document.addEventListener('visibilitychange', visibilityChanged)
+    return () => document.removeEventListener('visibilitychange', visibilityChanged)
+  }, [])
 
-  // 灯箱打开期间暂停自动播放（关闭键盘处理交给下面的 effect）
   useEffect(() => {
-    if (lightbox) {
-      clearInterval(timerRef.current);
-    } else {
-      startTimer();
-    }
-    // eslint-disable-next-line
-  }, [lightbox]);
+    if (!playing) return
+    const timer = window.setTimeout(() => setIndex(i => (i + 1) % count), interval)
+    return () => window.clearTimeout(timer)
+  }, [playing, index, count])
 
-  const go = (i) =>
-    setIndex(((i % slides.length) + slides.length) % slides.length);
-
-  const step = (dir) =>
-    setIndex((i) => (i + dir + slides.length) % slides.length);
-
-  // 键盘：← → 翻页，Esc 关灯箱
-  useEffect(() => {
-    const onKey = (e) => {
-      if (lightbox) {
-        if (e.key === "Escape") setLightbox(null);
-        return;
-      }
-      if (e.key === "ArrowLeft") step(-1);
-      if (e.key === "ArrowRight") step(1);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [lightbox]);
+  function move(delta) {
+    setIndex(i => (i + delta + count) % count)
+  }
 
   return (
-    <>
-      <section
-        className={"ccarousel" + (paused ? " paused" : "")}
-        onMouseEnter={pauseTimer}
-        onMouseLeave={resumeTimer}
-      >
-        <div
-          className="ccarousel-track"
-          style={{ transform: "translateX(-" + index * 100 + "%)" }}
-        >
-          {slides.map((s, i) => (
-            <div className={"ccarousel-slide" + (i === index ? " active" : "")} key={i}>
-              <article className="ccarousel-card">
-                <div className="ccarousel-img" onClick={() => setLightbox(s.img)}>
-                  <img
-                    src={s.img}
-                    alt={s.title}
-                    loading={i === 0 ? "eager" : "lazy"}
-                  />
-                  {s.cover && <span className="ccarousel-tag">Journal Cover</span>}
-                  <span className="ccarousel-zoom">⛶ Click to enlarge</span>
-                </div>
-                <div className="ccarousel-caption">
-                  <h3>{s.title}</h3>
-                  <p className="ccarousel-text">{s.text}</p>
-                </div>
-              </article>
-            </div>
-          ))}
-        </div>
-
-        <span className="ccarousel-count">
-          {String(index + 1).padStart(2, "0")} / {String(slides.length).padStart(2, "0")}
-        </span>
-
-        <button
-          className="ccarousel-btn ccarousel-prev"
-          onClick={() => go(index - 1)}
-          aria-label="Previous"
-        >
-          ‹
-        </button>
-        <button
-          className="ccarousel-btn ccarousel-next"
-          onClick={() => go(index + 1)}
-          aria-label="Next"
-        >
-          ›
-        </button>
-
-        <div className="ccarousel-dots">
-          {slides.map((_, i) => (
-            <button
-              key={i}
-              className={"ccarousel-dot" + (i === index ? " active" : "")}
-              onClick={() => go(i)}
-              aria-label={"Slide " + (i + 1)}
-            >
-              {i === index && AUTOPLAY_MS > 0 && (
-                <span
-                  key={index}
-                  className="ccarousel-fill"
-                  style={{ animationDuration: AUTOPLAY_MS + "ms" }}
-                />
-              )}
+    <section
+      className={'spotlight spotlight-' + slides[index].id}
+      aria-label="Featured research" aria-roledescription="carousel"
+      onPointerEnter={e => setHovered(e.pointerType === 'mouse')}
+      onPointerLeave={() => setHovered(false)}
+      onFocus={e => setFocused(e.target.matches(':focus-visible'))}
+      onBlur={() => setFocused(false)}
+      onKeyDown={e => {
+        if (e.key === 'ArrowLeft') move(-1)
+        if (e.key === 'ArrowRight') move(1)
+      }}
+    >
+      <div className="spotlight-pages" aria-live={playing ? 'off' : 'polite'}>
+        {slides.map((slide, i) => (
+          <article key={slide.id} inert={i !== index} aria-hidden={i !== index}
+            className={'spotlight-slide slide-' + slide.id}>
+            <button type="button" className="spotlight-art" onClick={() => onEnlarge(slide)}
+              aria-haspopup="dialog" aria-label={'Enlarge illustration: ' + slide.description}>
+              <img src={import.meta.env.BASE_URL + 'highlights/' + slide.id + '.webp'}
+                fetchPriority={i === 0 ? 'high' : 'low'} alt={slide.description} />
+              <span><ControlIcon name="zoom" /></span>
             </button>
+            <div className="spotlight-copy">
+              <h2>
+                <a href={slide.paper.doi} target="_blank" rel="noreferrer" title={slide.paper.title}>
+                  {slide.lines[0]}<br />{slide.lines[1]}
+                </a>
+              </h2>
+              <p className="spotlight-source"><em>{slide.paper.journal}</em>, {slide.paper.year}</p>
+              <a className="paper-doi" href={slide.paper.doi} target="_blank" rel="noreferrer">
+                DOI: {slide.paper.doi.replace('https://doi.org/', '')}
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+      <div className="spotlight-nav">
+        <button type="button" aria-label="Previous research" onClick={() => move(-1)}><ControlIcon name="previous" /></button>
+        <button type="button" aria-label="Next research" onClick={() => move(1)}><ControlIcon name="next" /></button>
+        <span className="spotlight-number">{twoDigits(index + 1)}</span>
+        <div className="spotlight-steps">
+          {slides.map((slide, i) => (
+            <button key={slide.id} type="button" aria-label={slide.lines.join(' ')}
+              aria-current={i === index} onClick={() => setIndex(i)} />
           ))}
         </div>
-      </section>
-
-      {/* 灯箱：点图片放大 */}
-      {lightbox && (
-        <div className="ccarousel-lightbox" onClick={() => setLightbox(null)}>
-          <img src={lightbox} alt="Enlarged" />
-          <button className="ccarousel-close" onClick={() => setLightbox(null)}>
-            ✕
-          </button>
-        </div>
-      )}
-    </>
-  );
+        <span className="spotlight-total">{twoDigits(count)}</span>
+        <button type="button" aria-label={paused ? 'Play slideshow' : 'Pause slideshow'}
+          onClick={() => {
+            if (paused) {
+              setHovered(false)
+              setFocused(false)
+            }
+            setPaused(!paused)
+          }}><ControlIcon name={paused ? 'play' : 'pause'} /></button>
+      </div>
+    </section>
+  )
 }
+

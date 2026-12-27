@@ -1,6 +1,8 @@
+import Navigation from './Navigation'
 import { useState } from 'react'
+import BackgroundMusic from './BackgroundMusic'
 
-function Header({ openPage, setMenuOpen }) {
+function Header({ page, openPage, setMenuOpen, watching }) {
   const [zoomSrc, setZoomSrc] = useState(null)
   const base = import.meta.env.BASE_URL
 
@@ -24,24 +26,18 @@ function Header({ openPage, setMenuOpen }) {
         </button>
       </div>
 
-      <nav className="top-nav">
-        <button onClick={() => openPage('home')}>Home</button>
-        <button onClick={() => openPage('about')}>About</button>
-        <button onClick={() => openPage('research')}>Research</button>
-        <button onClick={() => openPage('people')}>People</button>
-        <button onClick={() => openPage('publications')}>Publications</button>
-        <button onClick={() => openPage('news')}>News</button>
-        <button onClick={() => openPage('gallery')}>Gallery</button>
-        <button onClick={() => openPage('positions')}>Open Positions</button>
-        <button onClick={() => openPage('contact')}>Contact</button>
-      </nav>
+      <div className="header-actions">
+        <Navigation className="top-nav" page={page} openPage={openPage} />
+        <BackgroundMusic watching={watching} />
 
-      <button
-        className="mobile-menu-button"
-        onClick={() => setMenuOpen(true)}
-      >
-        ☰
-      </button>
+        <button
+          className="mobile-menu-button"
+          aria-label="Open navigation"
+          onClick={() => setMenuOpen(true)}
+        >
+          ☰
+        </button>
+      </div>
 
       {zoomSrc && (
         <div className="logo-lightbox" onClick={() => setZoomSrc(null)}>

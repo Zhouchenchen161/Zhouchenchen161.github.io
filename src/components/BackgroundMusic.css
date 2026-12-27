@@ -1,0 +1,66 @@
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 1vw, 16px);
+}
+.site-music { position: relative; }
+.music-toggle {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  color: #394654;
+  background: transparent;
+  cursor: pointer;
+}
+.music-toggle:is(:hover, :focus-visible, [data-playing="true"]) { color: #a72035; }
+.music-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+.music-tip {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 5px);
+  width: max-content;
+  max-width: min(320px, 78vw);
+  padding: 10px 14px;
+  border-radius: 5px;
+  background: #1d2835;
+  color: white;
+  font: 14px/1.5 Arial, sans-serif;
+  pointer-events: none;
+  visibility: hidden;
+}
+.music-tip small { display: block; color: #d6e1ed; font-size: 13px; }
+.music-toggle:focus-visible + .music-tip,
+.music-toggle[data-failed="true"] + .music-tip { visibility: visible; }
+@media (hover: hover) {
+  .music-toggle:hover + .music-tip { visibility: visible; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .music-wave path {
+    transform-origin: center;
+    animation: music-level 1.15s ease-in-out infinite alternate;
+  }
+  .music-wave path:nth-child(2) { animation-delay: -.85s; }
+  .music-wave path:nth-child(3) { animation-delay: -.35s; }
+  .music-wave path:nth-child(4) { animation-delay: -1.3s; }
+  .music-wave path:nth-child(5) { animation-delay: -.65s; }
+  @keyframes music-level { to { transform: scaleY(.35); } }
+}
+
+/* Keep the music control outside the collapsible navigation on narrow screens. */
+.site-header .top-nav button { white-space: nowrap; }
+@media (1050px < width <= 1680px) {
+  main:not(.profile-page) .site-header { padding-inline: 4%; height: 96px; }
+  main:not(.profile-page) .logo-area { gap: 1.5vw; flex-shrink: 0; }
+  main:not(.profile-page) .lab-logo { height: 5.1vw; }
+  main:not(.profile-page) .site-header .top-nav button { padding-inline: .6vw; font-size: clamp(14px, 1.2vw, 18px); }
+}
+@media (width <= 1050px) {
+  .site-header .top-nav { display: none; }
+  .site-header .mobile-menu-button { display: block; font-size: 30px; }
+  .header-actions { gap: 6px; }
+  main:not(.profile-page) .site-header { padding-inline: 4%; height: 80px; }
+  main:not(.profile-page) .logo-area { gap: 12px; }
+  main:not(.profile-page) .lab-logo { height: clamp(39px, 11vw, 53px); }
+}

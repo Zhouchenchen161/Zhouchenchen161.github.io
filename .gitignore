@@ -22,3 +22,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Media kept in the local preview
+/src/music/
+/public/videos/nc.mp4
+/public/videos/nc-preview.mp4
+/public/videos/nc-poster.jpg
