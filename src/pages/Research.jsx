@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import ArtViewer from '../components/ArtViewer'
 import { PUBS } from '../data/publications'
+import { researchAreas, researchOverview } from '../data/research'
 import './Research.css'
 
 function figure(file, doi, description) {
@@ -43,11 +44,11 @@ export default function Research() {
     <article className="studies">
       <header className="studies-intro">
         <h1>Research</h1>
-        <p>At Max Lab, we study how to make structures at the micro- and nanoscale and how their shape, spacing and composition affect the way they work. Our research ranges from lithography systems and resonators to semiconductor devices and bio-inspired materials.</p>
+        <p>{researchOverview.research}</p>
       </header>
 
       <section className="study-feature">
-        <h2>Micro/Nanofabrication and Advanced Lithography Systems</h2>
+        <h2>{researchAreas.lithography}</h2>
         <Illustration item={lithography} enlarge={setViewing} />
         <div className="study-copy">
           <p>We study how to form micro- and nanoscale structures and how to design key components for advanced lithography systems.</p>
@@ -58,17 +59,17 @@ export default function Research() {
 
       <div className="study-pair">
         <section>
-          <h2>Multiscale Metamaterial Resonators</h2>
+          <h2>{researchAreas.resonators}</h2>
           <p>How do the vibrations of individual micropillars shape the response of a metamaterial resonator? We study how the geometry and spacing of the pillars affect the frequencies at which the entire array resonates.</p>
         </section>
         <section>
-          <h2>Semiconductor and Microchip Materials, Device Design and Fabrication</h2>
+          <h2>{researchAreas.semiconductors}</h2>
           <p>How closely must a fabricated structure match its design for a microchip to work as intended? We study how material selection, device design and small variations in feature size during fabrication affect the performance of semiconductor devices.</p>
         </section>
       </div>
 
       <section className="study-materials">
-        <h2>Microfluidics and <span>Bio-inspired</span> Materials</h2>
+        <h2>{researchAreas.microfluidics}</h2>
         <p>We use microfluidic channels to make ceramic particles that fit together like pieces of a puzzle. Pollen grains offer another way to shape materials. They inspire superhydrophobic surfaces and serve as templates for porous ceramic beads made from liquid marbles. We also study recyclable, biodegradable pollen paper for energy harvesting.</p>
         <div className="study-figures">
           {[ceramics, pollen].map(item => (

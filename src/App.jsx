@@ -16,13 +16,16 @@ import Publications from './pages/Publications'
 import Positions from './pages/Positions'
 import Contact from './pages/Contact'
 
-// 所有合法页面名
-const PAGES = ['home', 'about', 'research', 'people', 'publications', 'news', 'gallery', 'positions', 'contact']
+import { pages } from './data/pages'
+
+const homeTitle = document.title
+const description = document.querySelector('meta[name="description"]')
+const homeDescription = description.content
 
 // 从地址栏 #/xxx 读取当前页；读不到或非法就回首页
 const getPageFromHash = () => {
   const hash = window.location.hash.replace(/^#\/?/, '')
-  return PAGES.includes(hash) ? hash : 'home'
+  return Object.hasOwn(pages, hash) ? hash : 'home'
 }
 
 function App() {
@@ -38,6 +41,11 @@ function Site({ watching }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const [page, setPage] = useState(getPageFromHash)
   const [showBackTop, setShowBackTop] = useState(false)
+
+  useEffect(() => {
+    document.title = page === 'home' ? homeTitle : pages[page].label + ' | Max Lab · SJTU'
+    description.content = pages[page].description ?? homeDescription
+  }, [page])
 
   // 回到顶部按钮：向下滚动一屏多后出现
   useEffect(() => {
@@ -65,9 +73,8 @@ function Site({ watching }) {
     window.location.hash = pageName === 'home' ? '/' : '/' + pageName
   }
 
-  const profile = ['home', 'about', 'research', 'people', 'publications', 'news', 'positions', 'contact'].includes(page)
   return (
-    <main className={profile ? 'profile-page' : undefined}>
+    <main className="profile-page">
       <Header page={page} openPage={openPage} setMenuOpen={setMenuOpen} watching={watching} />
       <MobileMenu page={page} menuOpen={menuOpen} setMenuOpen={setMenuOpen} openPage={openPage} />
 
@@ -87,7 +94,7 @@ function Site({ watching }) {
       {page === 'positions' && <Positions />}
 
       {page === 'contact' && <Contact />}
-      {profile && <ProfileFooter />}
+      <ProfileFooter />
       {showBackTop && (
         <button
           type="button"

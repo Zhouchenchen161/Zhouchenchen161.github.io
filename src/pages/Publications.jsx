@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import ArtViewer from '../components/ArtViewer'
 import { PublicationVideos } from '../components/ResearchVideos'
 import { PUBS, PUB_YEARS } from '../data/publications'
+import { searchPublications } from '../data/publicationSearch'
 import './Publications.css'
 
 const base = import.meta.env.BASE_URL
@@ -72,12 +73,8 @@ export default function Publications() {
   const [viewing, setViewing] = useState(null)
   const search = useRef(null)
   const allHeading = useRef(null)
-  const keyword = query.trim().toLowerCase()
-  const filtering = Boolean(year || keyword)
-  const papers = PUBS.filter(p => (
-    (!year || p.year === Number(year)) &&
-    (!keyword || `${p.title} ${p.authors} ${p.journal} ${p.doi}`.toLowerCase().includes(keyword))
-  ))
+  const filtering = Boolean(year || query.trim())
+  const papers = searchPublications(query, year)
   const years = PUB_YEARS.filter(y => papers.some(p => p.year === y))
 
   function showAll() {

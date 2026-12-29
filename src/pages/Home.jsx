@@ -4,6 +4,7 @@ import Carousel from '../components/Carousel'
 import { ResearchInMotion } from '../components/ResearchVideos'
 import { PUBS } from '../data/publications'
 import { newsItems } from '../data/news'
+import { researchOverview } from '../data/research'
 import './Home.css'
 
 const base = import.meta.env.BASE_URL
@@ -45,7 +46,7 @@ function Home({ watching }) {
         </div>
         <div className="home-overview">
           <h2><a href="#/research">Research</a></h2>
-          <p>At Max Lab, we study how microscopic structures shape the properties of materials and devices. Our research spans advanced lithography, microfluidics and bio-inspired materials, including porous ceramics and pollen paper.</p>
+          <p>{researchOverview.home}</p>
         </div>
       </section>
 

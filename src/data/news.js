@@ -2,7 +2,7 @@ const base = import.meta.env.BASE_URL
 
 // ★ 以后加新闻：复制一个 { ... } 对象，改 date/type/title/desc/link/img ★
 // ★ shortTitle 和 summary 用于列表中的短标题和摘要，可选 ★
-// ★ 日期只写到月，如 "2026-10"；图片放 public/news/ 下，命名 news1.jpg news2.jpg ... ★
+// ★ 日期只写到月，如 "2026-10"。列表缩略图放 public/news/thumbs/，原图保留在 public/news/。★
 export const newsItems = [
   {
     date: "2026-11",
@@ -12,7 +12,7 @@ export const newsItems = [
     desc: "At the 2026 Taihu Talent Development Conference held in Wuxi, the partner team led by Prof. Xiaojing Zhang received a second prize in the team category of the 2026 “Taihu Cup” International Elite Innovation and Entrepreneurship Competition. Warm congratulations to the team on this well-deserved honor.",
     summary: "The partner team received the prize in the team category at the Taihu Talent Development Conference.",
     link: "https://mp.weixin.qq.com/s/iAZQNZH3M3cHhJ8xssWIWg",
-    img: `${base}news/news13.jpg`,
+    img: `${base}news/thumbs/news13.webp`,
   },
   {
     date: "2026-11",
@@ -22,7 +22,7 @@ export const newsItems = [
     desc: "Prof. Chenchen Zhou attended the 4th Innovation Forum on Micro/Nano Devices and Systems, exchanging views on micro/nano devices and systems with researchers from academia and industry.",
     summary: "The forum brought together researchers from academia and industry to discuss micro/nano devices and systems.",
     link: "https://mp.weixin.qq.com/s/Mhc725EQsrHrxPHCyV8NeQ",
-    img: `${base}news/news12.jpg`,
+    img: `${base}news/thumbs/news12.webp`,
   },
   {
     date: "2026-11",
@@ -32,7 +32,7 @@ export const newsItems = [
     desc: "Our group's work on pollen-sculpted dual-pore ceramic microbeads for water purification has been selected as a cover article of Advanced Materials.",
     summary: "The study uses pollen to make ceramic microbeads with two pore sizes for water purification.",
     link: "https://mp.weixin.qq.com/s/12a4x2ba1wipQH3LWCGkzQ",
-    img: `${base}news/news11.jpg`,
+    img: `${base}news/thumbs/news11.webp`,
   },
   {
     date: "2026-11",
@@ -42,7 +42,7 @@ export const newsItems = [
     desc: "Prof. Chenchen Zhou attended the senior editors' exchange meeting of Communications Materials, discussing journal development and peer-review practice with fellow editors.",
     summary: "The meeting focused on journal development and peer-review practices.",
     link: "https://mp.weixin.qq.com/s/eEHBNe5M0-kBMt20zuYUjg",
-    img: `${base}news/news10.jpg`,
+    img: `${base}news/thumbs/news10.webp`,
   },
   {
     date: "2026-11",
@@ -51,7 +51,7 @@ export const newsItems = [
     title: "[Brief] Prof. Chenchen Zhou Appointed to the Young Editorial Board of The Innovation",
     desc: "Prof. Chenchen Zhou of Max Lab has been appointed to the Young Editorial Board of the journal The Innovation.",
     link: "https://mp.weixin.qq.com/s/-5IO5nxpFlVAnm8ecQiBNg",
-    img: `${base}news/news9.jpg`,
+    img: `${base}news/thumbs/news9.webp`,
   },
   {
     date: "2026-10",
@@ -61,7 +61,7 @@ export const newsItems = [
     desc: "Our group, together with SJTU and NTU, reported in Advanced Materials a pollen-templated route to dual-pore ceramic microbeads that operate on liquid marbles for water purification.",
     summary: "In Advanced Materials, the researchers reported a method that uses pollen and liquid marbles to make ceramic microbeads with two pore sizes.",
     link: "https://mp.weixin.qq.com/s/tIEF1sTA2PJyqek8a2A19Q",
-    img: `${base}news/news8.jpg`,
+    img: `${base}news/thumbs/news8.webp`,
   },
   {
     date: "2026-10",
@@ -70,7 +70,7 @@ export const newsItems = [
     title: "Research Progress: The Energy of a Falling Water Drop, Harvested by Pollen Paper for Electricity Generation",
     desc: "Our group showed how the energy of falling water drops can be harvested with pollen paper for electricity generation, extending pollen-based papers to sustainable energy devices.",
     link: "https://mp.weixin.qq.com/s/itdgYpbMSEj6G2IE0AlSnA",
-    img: `${base}news/news7.jpg`,
+    img: `${base}news/thumbs/news7.webp`,
   },
   {
     date: "2026-10",
@@ -80,7 +80,7 @@ export const newsItems = [
     desc: "Prof. Chenchen Zhou of Max Lab attended the 17th International Conference of the Chinese Society of Micro/Nano Technology, where the group's recent progress was shared and discussed with experts in the field.",
     summary: "At the Chinese Society of Micro/Nano Technology’s international conference, Zhou discussed recent Max Lab research with colleagues in the field.",
     link: "https://mp.weixin.qq.com/s/N1PqeB2elv9kXdP3fhDYFA",
-    img: `${base}news/news5.jpg`,
+    img: `${base}news/thumbs/news5.webp`,
   },
   {
     date: "2026-10",
@@ -89,7 +89,7 @@ export const newsItems = [
     title: "A Topological Journey of “Heat” — Lecture by Academician Qiu",
     desc: "Group members attended Academician Qiu's lecture on the topological journey of heat, which showed how topological ideas can reshape the way we understand and control thermal transport.",
     link: "https://mp.weixin.qq.com/s/4jeEcxHtbru4T4eef6REcQ",
-    img: `${base}news/news6.jpg`,
+    img: `${base}news/thumbs/news6.webp`,
   },
   {
     date: "2026-09",
@@ -98,7 +98,7 @@ export const newsItems = [
     title: "[Brief] Max Lab's Latest Paper Selected as Cover Article by Advanced Energy Materials",
     desc: "We just received news from the editorial office of Advanced Energy Materials that our group's latest paper has been selected as the journal's cover article.",
     link: "https://mp.weixin.qq.com/s/1DZkKK9Oh8G3Cy3e2FNrow",
-    img: `${base}news/news4.jpg`,
+    img: `${base}news/thumbs/news4.webp`,
   },
   {
     date: "2026-09",
@@ -107,7 +107,7 @@ export const newsItems = [
     title: "Research Progress: From Natural Pollen to Recyclable Energy Devices — Biodegradable Pollen Paper Enables High-Performance Triboelectric Nanogenerators",
     desc: "Our group published a paper in Advanced Energy Materials on recyclable triboelectric nanogenerators enabled by biodegradable pollen-paper nanoarchitectonics for sustainable energy harvesting.",
     link: "https://mp.weixin.qq.com/s/4v9kl07DotomU2OUrOLRqg",
-    img: `${base}news/news3.jpg`,
+    img: `${base}news/thumbs/news3.webp`,
   },
   {
     date: "2026-08",
@@ -116,7 +116,7 @@ export const newsItems = [
     title: "MINE Livestream: Bioinspired Supramolecular Thermistors for High-Resolution Temperature Sensing",
     desc: "Assoc. Prof. Chenchen Zhou hosted Episode 1 of the MINE Young Scientists' Forum (MINE·青年说), an online session on bioinspired supramolecular thermistors and high-resolution temperature sensing.",
     link: "https://mp.weixin.qq.com/s/UFZqX2ONCqHg6sMiKIrrpw",
-    img: `${base}news/news1.jpg`,
+    img: `${base}news/thumbs/news1.webp`,
   },
   {
     date: "2026-08",
@@ -126,7 +126,7 @@ export const newsItems = [
     desc: "Prof. Zhou attended the forum and delivered a talk on the group's recent research, introducing the research background, technical approach, and ongoing progress. After the presentation, experts exchanged views on related technical topics, providing valuable insights for the group's further work.",
     summary: "Zhou presented the group’s research methods and progress at the 11th forum of the Chinese Society of Micro/Nano Technology.",
     link: "https://mp.weixin.qq.com/s/naK1MwnqsCOnX_hHU_aYfQ",
-    img: `${base}news/news2.jpg`,
+    img: `${base}news/thumbs/news2.webp`,
   },
 ]
 

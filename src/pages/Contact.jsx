@@ -32,7 +32,7 @@ export default function Contact() {
                 800 Dongchuan Road, Minhang District<br />
                 Shanghai, China
               </address>
-              <p className="lab-contact-cn" lang="zh-CN">上海市闵行区东川路800号<br />上海交通大学闵行校区</p>
+              <p className="lab-contact-cn" lang="zh-CN">上海市闵行区东川路800号<br />上海交通大学闵行校区<br />机械与动力工程学院A楼732室</p>
             </dd>
           </dl>
         </section>

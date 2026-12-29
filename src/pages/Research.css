@@ -77,7 +77,6 @@
   grid-template-rows: subgrid;
 }
 .study-pair { row-gap: 18px; }
-.study-materials h2 span { white-space: nowrap; }
 @media (width > 800px) {
   .study-pair section:first-child h2 { max-width: 13em; }
 }

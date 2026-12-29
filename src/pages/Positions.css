@@ -68,6 +68,9 @@
 }
 
 .recruitment-details .recruitment-link { margin-top: 6px; }
+.recruitment-actions { display: flex; flex-wrap: wrap; column-gap: 24px; }
+.recruitment-details p + p { margin-top: 10px; }
+.application-email { color: var(--link); text-underline-offset: .2em; overflow-wrap: anywhere; }
 .recruitment-link:hover { color: var(--accent); text-decoration-color: currentColor; }
 .recruitment :focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
 .recruitment-research { padding-bottom: clamp(36px, 4.5vw, 64px); }

@@ -1,4 +1,5 @@
 import { patents } from '../data/patents'
+import { researchOverview } from '../data/research'
 import './About.css'
 
 const appointments = [
@@ -94,7 +95,7 @@ export default function About() {
         </div>
         <div className="bio-text">
           <p>Chenchen Zhou joined the School of Mechanical Engineering at Shanghai Jiao Tong University in May 2026. He received his Ph.D. from Tsinghua University in 2022 and conducted postdoctoral research at Nanyang Technological University in Singapore.</p>
-          <p>His research focuses on advanced lithography, micro- and nanofabrication, microfluidics and bio-inspired materials.</p>
+          <p>{researchOverview.about}</p>
         </div>
       </header>
       <History title="Academic Appointments" entries={appointments} />

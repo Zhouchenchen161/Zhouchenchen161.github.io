@@ -1,19 +1,9 @@
-const destinations = [
-  ['home', 'Home'],
-  ['about', 'About'],
-  ['research', 'Research'],
-  ['people', 'People'],
-  ['publications', 'Publications'],
-  ['news', 'News'],
-  ['gallery', 'Gallery'],
-  ['positions', 'Open Positions'],
-  ['contact', 'Contact'],
-]
+import { pages } from '../data/pages'
 
 export default function Navigation({ page, openPage, className }) {
   return (
     <nav className={className}>
-      {destinations.map(([id, label]) => (
+      {Object.entries(pages).map(([id, { label }]) => (
         <button key={id} type="button" aria-current={page === id ? 'page' : undefined}
           onClick={() => openPage(id)}>{label}</button>
       ))}

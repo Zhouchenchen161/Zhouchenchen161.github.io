@@ -196,19 +196,6 @@ html:has(.photo-viewer[open]) { overflow: hidden; }
 .viewer-strip button[aria-current=true] { outline: 2px solid white; outline-offset: 1px; }
 .viewer-strip img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
-@media (width > 1050px) {
-  main:has(.journal) .side-menu:not(.open) { display: none; }
-}
-@media (900px < width <= 1580px) {
-  main:has(.journal) .site-header { padding-inline: 4%; height: 96px; }
-  main:has(.journal) .logo-area { gap: 1.5vw; flex-shrink: 0; }
-  main:has(.journal) .lab-logo { height: 5.6vw; }
-  main:has(.journal) .top-nav button { padding-inline: .75vw; font-size: clamp(14px, 1.3vw, 18px); }
-}
-@media (900px < width <= 1050px) {
-  main:has(.journal) .top-nav { display: none; }
-  main:has(.journal) .mobile-menu-button { display: block; }
-}
 @media (max-width: 900px) {
   .journal { width: 92%; }
   .journal-top { margin-bottom: 20px; }

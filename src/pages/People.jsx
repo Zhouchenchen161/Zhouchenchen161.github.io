@@ -19,8 +19,8 @@ const members = [
   { photo: 6, name: 'Wenbo Li', cn: '李文博', role: undergraduate, position: '50% 62%', zoom: 2.1, origin: '68% 38%' },
   { photo: 7, name: 'SoonMin Kwon', role: undergraduate },
   { photo: 8, name: 'Tan Yi Hao', role: undergraduate, zoom: 1.2, origin: '50% 90%' },
-  { photo: 9, name: '刘杰', lang: 'zh-CN', role: assistant, zoom: 1.15, origin: '50% 55%' },
-  { photo: 10, name: '张婷', lang: 'zh-CN', role: assistant, position: '50% 22%' },
+  { photo: 9, name: 'Jie Liu', cn: '刘杰', role: assistant, zoom: 1.15, origin: '50% 55%' },
+  { photo: 10, name: 'Ting Zhang', cn: '张婷', role: assistant, position: '50% 22%' },
 ]
 
 const photoDir = import.meta.env.BASE_URL + 'photos/people/'

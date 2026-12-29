@@ -1,3 +1,4 @@
+import { researchAreas } from '../data/research'
 import './Positions.css'
 
 const email = 'chenchen.zhou@sjtu.edu.cn'
@@ -9,7 +10,7 @@ const roles = [
     status: 'Full-time · 2 openings',
     description: 'Applicants should have a PhD in mechanical engineering, optics, materials science, instrumentation, chemistry, physics, or a related field. Hands-on experience in micro/nanomanufacturing, metamaterials, or precision metrology is welcome.',
     action: 'Email your CV',
-    subject: 'Postdoc application',
+    subject: 'Postdoc Application',
   },
   {
     id: 'research-assistant',
@@ -17,15 +18,15 @@ const roles = [
     status: 'Full-time · Several openings',
     description: 'Applicants with a bachelor’s or master’s degree are welcome. We value hands-on research or engineering experience and an interest in contributing to the lab over the longer term.',
     action: 'Email your CV',
-    subject: 'Research assistant application',
+    subject: 'Research Assistant Application',
   },
   {
     id: 'graduate',
     title: 'PhD and Master’s Students',
     status: '2027 and 2028 intakes',
     description: 'Graduate projects are available in the research areas listed below. We welcome students from mechanics, materials science, physics, optics, electronics, chemistry, and computer science. Please follow SJTU’s graduate admissions requirements for your intended intake.',
-    action: 'Email your transcript',
-    subject: 'Graduate application',
+    action: 'Email your CV',
+    degrees: ['PhD', 'Master’s'],
   },
   {
     id: 'undergraduate',
@@ -33,16 +34,31 @@ const roles = [
     status: 'Rolling applications',
     description: 'Undergraduates are welcome to get in touch about summer research projects or graduation theses. Let us know which topics interest you and when you would be available.',
     action: 'Ask about a project',
-    subject: 'Undergraduate internship',
+    subject: 'Undergraduate Internship',
   },
 ]
 
-const topics = [
-  'Micropillar-array metamaterials and resonators',
-  'Key components for advanced lithography tools',
-  'Micro- and nanoscale fabrication',
-  'Microfluidics, bio-inspired materials, and degradable materials',
-]
+const topics = Object.values(researchAreas)
+
+function ApplicationLinks({ role }) {
+  const subjects = role.degrees
+    ? role.degrees.map(degree => degree + ' Application')
+    : [role.subject]
+  return (
+    <div className="recruitment-actions">
+      {subjects.map((subject, index) => {
+        const label = role.degrees ? `${role.action} (${role.degrees[index]})` : role.action
+        const topic = `${subject} – [Year] – [Full Name] – [University]`
+        return (
+          <a key={subject} className="recruitment-link" aria-label={`${label} for ${role.title}`}
+            href={`mailto:${email}?subject=${encodeURIComponent(topic)}`}>
+            {label} <span aria-hidden="true">↗</span>
+          </a>
+        )
+      })}
+    </div>
+  )
+}
 
 export default function Positions() {
   return (
@@ -65,14 +81,21 @@ export default function Positions() {
             </div>
             <div className="recruitment-details">
               <p>{role.description}</p>
-              <a className="recruitment-link" aria-label={`${role.action} for ${role.title}`}
-                href={`mailto:${email}?subject=${encodeURIComponent(role.subject + ' — Max Lab, SJTU')}`}>
-                {role.action} <span aria-hidden="true">↗</span>
-              </a>
+              <ApplicationLinks role={role} />
             </div>
           </section>
         ))}
       </div>
+
+      <section className="recruitment-row" aria-labelledby="apply-title">
+        <h2 id="apply-title">How to Apply</h2>
+        <div className="recruitment-details">
+          <p>Email your CV to <a className="application-email" href={`mailto:${email}`}>{email}</a>.
+            Briefly describe your research interests, the position you’re applying for and when you can start.</p>
+          <p>The links above fill in the subject line. Replace the bracketed text with your start year, full name and university.</p>
+          <p>Example subject<br /><em>PhD Application – 2027 – Zhang San – Tsinghua University</em></p>
+        </div>
+      </section>
 
       <section className="recruitment-row recruitment-research" aria-labelledby="recruitment-research-title">
         <h2 id="recruitment-research-title">Research Directions</h2>
