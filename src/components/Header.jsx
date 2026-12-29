@@ -11,14 +11,6 @@ function Header({ page, openPage, setMenuOpen, watching }) {
       <div className="logo-area">
         <button
           className="logo-zoom-btn"
-          onClick={() => setZoomSrc(`${base}logo.png`)}
-          aria-label="Zoom group logo"
-        >
-          <img src={`${base}logo.png`} alt="Group logo" className="lab-logo" />
-        </button>
-
-        <button
-          className="logo-zoom-btn"
           onClick={() => setZoomSrc(`${base}sjtu-logo.png`)}
           aria-label="Zoom SJTU logo"
         >
@@ -29,6 +21,14 @@ function Header({ page, openPage, setMenuOpen, watching }) {
       <div className="header-actions">
         <Navigation className="top-nav" page={page} openPage={openPage} />
         <BackgroundMusic watching={watching} />
+
+        <button
+          className="logo-zoom-btn"
+          onClick={() => setZoomSrc(`${base}logo.png`)}
+          aria-label="Zoom group logo"
+        >
+          <img src={`${base}logo.png`} alt="Max Lab" className="lab-logo" />
+        </button>
 
         <button
           className="mobile-menu-button"

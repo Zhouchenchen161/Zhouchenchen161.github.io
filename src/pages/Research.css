@@ -79,7 +79,7 @@
 .study-pair { row-gap: 18px; }
 .study-materials h2 span { white-space: nowrap; }
 @media (width > 800px) {
-  .study-pair h2 { max-width: 15em; }
+  .study-pair section:first-child h2 { max-width: 13em; }
 }
 .study-materials > p { max-width: 94ch; margin-top: 18px; }
 .study-figures { margin-top: 36px; }

@@ -53,6 +53,7 @@ export default function Positions() {
           <p>Max Lab <span aria-hidden="true">·</span> Shanghai Jiao Tong University</p>
         </div>
         <a className="recruitment-link" href={`mailto:${email}`}>{email}</a>
+        <p className="recruitment-welcome">We welcome exchange students and international students to contact us about research opportunities at Max Lab.</p>
       </header>
 
       <div className="recruitment-roles">

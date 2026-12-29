@@ -60,6 +60,7 @@
   .site-header .top-nav { display: none; }
   .site-header .mobile-menu-button { display: block; font-size: 30px; }
   .header-actions { gap: 6px; }
+  .music-tip { right: -70px; top: calc(100% + 14px); }
   main:not(.profile-page) .site-header { padding-inline: 4%; height: 80px; }
   main:not(.profile-page) .logo-area { gap: 12px; }
   main:not(.profile-page) .lab-logo { height: clamp(39px, 11vw, 53px); }

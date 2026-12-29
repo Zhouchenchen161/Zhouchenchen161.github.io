@@ -43,27 +43,27 @@ export default function Research() {
     <article className="studies">
       <header className="studies-intro">
         <h1>Research</h1>
-        <p>At Max Lab, we study how the shape, spacing and composition of microscopic structures influence the behavior of materials and devices. We use lithography and microfluidics to build these structures and explore how they work.</p>
+        <p>At Max Lab, we study how to make structures at the micro- and nanoscale and how their shape, spacing and composition affect the way they work. Our research ranges from lithography systems and resonators to semiconductor devices and bio-inspired materials.</p>
       </header>
 
       <section className="study-feature">
-        <h2>Advanced Lithography and Micro/Nanofabrication</h2>
+        <h2>Micro/Nanofabrication and Advanced Lithography Systems</h2>
         <Illustration item={lithography} enlarge={setViewing} />
         <div className="study-copy">
-          <p>How can a flat pattern of light produce a three-dimensional particle? In microfluidic lithography, light hardens selected regions of a liquid inside a channel. The channel geometry and the angle of illumination both shape the particle.</p>
-          <p>Our interests also include micro- and nanoscale forming and the design of key components for advanced lithography tools.</p>
+          <p>We study how to form micro- and nanoscale structures and how to design key components for advanced lithography systems.</p>
+          <p>In microfluidic lithography, a flat pattern of light can produce a three-dimensional particle. Light hardens selected regions of a liquid inside a channel. Both the shape of the channel and the angle of illumination determine the shape of the particle.</p>
           <Citation paper={lithography.paper} />
         </div>
       </section>
 
       <div className="study-pair">
         <section>
-          <h2>Multiscale Metamaterials and Resonators</h2>
-          <p>A single micropillar can vibrate at a characteristic frequency. How does that response change when many pillars form an array? We aim to understand how pillar geometry and spacing affect the resonances of the array as a whole.</p>
+          <h2>Multiscale Metamaterial Resonators</h2>
+          <p>How do the vibrations of individual micropillars shape the response of a metamaterial resonator? We study how the geometry and spacing of the pillars affect the frequencies at which the entire array resonates.</p>
         </section>
         <section>
-          <h2>Semiconductor Materials and Devices</h2>
-          <p>How closely must a fabricated structure match its design for a microchip to work as intended? We are interested in how the choice of semiconductor materials and small variations in feature size affect device performance.</p>
+          <h2>Semiconductor and Microchip Materials, Device Design and Fabrication</h2>
+          <p>How closely must a fabricated structure match its design for a microchip to work as intended? We study how material selection, device design and small variations in feature size during fabrication affect the performance of semiconductor devices.</p>
         </section>
       </div>
 

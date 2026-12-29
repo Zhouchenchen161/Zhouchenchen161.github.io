@@ -26,6 +26,12 @@
 
 .recruitment-intro p { margin-top: 8px; }
 .recruitment-intro p span { padding-inline: 3px; }
+.recruitment-intro .recruitment-welcome {
+  flex-basis: 100%;
+  color: #465365;
+  font-size: clamp(15px, 1.2vw, 17px);
+  text-wrap: pretty;
+}
 .recruitment-status { margin-top: 7px; }
 
 .recruitment-row {

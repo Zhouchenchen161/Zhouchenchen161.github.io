@@ -11,6 +11,8 @@ const education = [
 ]
 const honors = [
   ['2026', 'National High-Level Young Talent Program'],
+  ['2026', 'Second Prize, Domestic Team Category, Taihu Cup International Elite Innovation and Entrepreneurship Competition (Grand Final)'],
+  ['2026', 'First Prize (Team), Taihu Cup at Beihang University and the Yangtze River Delta Regional Round of the Xingkong Cup Global Science and Technology Innovation Competition'],
   ['2022', 'Sailing Award'],
   ['2021', 'Lushan Talent'],
   ['2017', 'Beijing Outstanding Graduate'],
